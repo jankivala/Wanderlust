@@ -1,8 +1,8 @@
 const mongoose = require("mongoose");
 const initData = require("./data.js");
-const Listing = require("../models/listing.js");
+const { MongoClient } = require("mongodb");
 
-const MONGO_URL = "mongodb://127.0.0.1:27017/Wanderlust";
+const uri = 'mongodb+srv://delta-student:VePwJGPICKzPN4M1@cluster0.flyjbge.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0';
 
 main()
   .then((res) => {
@@ -13,17 +13,32 @@ main()
   });
 
 async function main() {
-  await mongoose.connect(MONGO_URL);
+  await mongoose.connect(uri);
 }
 
 const initDB = async () => {
-  await Listing.deleteMany({});
-  initData.data = initData.data.map((obj) => ({
-    ...obj,
-    owner: "66404d8065fa3a7061114f4e",
-  }));
-  await Listing.insertMany(initData.data);
-  console.log("data was initialized");
+  const client = new MongoClient(uri, {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+  });
+
+  try {
+    await client.connect();
+    const database = client.db("wanderlust");
+    const collection = database.collection("listings");
+
+    // Insert data
+    const result = await collection.insertMany(initData.data);
+    initData.data = initData.data.map((obj) => ({
+      ...obj,
+      owner: "6640e03788e66fbcac35faa9",
+    }));
+    console.log(`${result.insertedCount} documents inserted.`);
+  } catch (error) {
+    console.error("Error:", error);
+  } finally {
+    await client.close();
+  }
 };
 
 initDB();
