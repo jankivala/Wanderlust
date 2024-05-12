@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const initData = require("./data.js");
 const { MongoClient, ServerApiVersion } = require("mongodb");
+const user = require("../models/user.js");
 
 const uri =
   "mongodb+srv://delta-student:VePwJGPICKzPN4M1@cluster0.flyjbge.mongodb.net/wanderlust?retryWrites=true&w=majority&appName=Cluster0";
@@ -35,7 +36,7 @@ const initDB = async () => {
     const result = await collection.insertMany(initData.data);
     initData.data = initData.data.map((obj) => ({
       ...obj,
-      owner: "66410bfa12e56cb1a332573b",
+      owner: user._id,
     }));
     console.log(`${result.insertedCount} documents inserted.`);
   } catch (error) {
