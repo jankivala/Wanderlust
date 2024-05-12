@@ -2,7 +2,7 @@
 
 Wanderlust is a web application designed to help travelers discover new destinations, plan their trips, and share their experiences with others.
 
-![Wanderlust Screenshot](screenshot.png)
+![Wanderlust Screenshot](wanderlust.jpg)
 
 ## Table of Contents
 
