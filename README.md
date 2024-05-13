@@ -19,9 +19,8 @@ You can find a live demo of Wanderlust [here](https://wanderlust-9men.onrender.c
 ## Features
 
 - **Destination Discovery**: Explore a wide range of destinations with detailed information about attractions, accommodations, and local cuisine.
-- **Trip Planner**: Plan your trips by selecting destinations.
-- **User Authentication**: Register an account, log in securely, and save your favorite destinations and trips.
-- **Community Interaction**: Share your travel experiences, and tips with other users through feedback
+- **User Authentication**: Register an account, log in securely, and check out your favorite destinations and trips.
+- **Community Interaction**: Share your travel experiences, and tips with other users through reviews
 
 ## Installation
 
