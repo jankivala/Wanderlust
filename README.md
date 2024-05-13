@@ -14,7 +14,7 @@ Wanderlust is a web application designed to help travelers discover new destinat
 
 ## Demo
 
-You can find a live demo of Wanderlust [here](https://example.com).
+You can find a live demo of Wanderlust [here](https://wanderlust-9men.onrender.com/).
 
 ## Features
 
@@ -45,7 +45,7 @@ To run Wanderlust locally, follow these steps:
 1. Start the server:
    npm start
 
-2. Open your web browser and visit http://localhost:3000 to access Wanderlust.
+2. Open your web browser and visit http://localhost:8080 to access Wanderlust.
 
 ## Contributing
 

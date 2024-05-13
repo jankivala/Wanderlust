@@ -55,7 +55,6 @@ store.on("error", () => {
   console.log("ERROR IN MONGO SESSION STORE", err);
 });
 
-//it should be better secret
 const sessionOptions = {
   store,
   secret: process.env.SECRET,
@@ -81,7 +80,6 @@ app.use((req, res, next) => {
   res.locals.success = req.flash("success");
   res.locals.error = req.flash("error");
   res.locals.currentUser = req.user;
-  // console.log(res.locals.success);
   next();
 });
 
@@ -95,8 +93,6 @@ app.all("*", (req, res, next) => {
 
 app.use((err, req, res, next) => {
   let { statusCode = 500, message = "Something went wrong!" } = err;
-  // res.status(statusCode).send(message);
-  // res.send("something went wrong");
   res.status(statusCode).render("error.ejs", { message });
 });
 
