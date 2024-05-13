@@ -19,7 +19,7 @@ async function main() {
   await mongoose.connect(uri);
 }
 
-const initDB = async () => {
+const initDB = async (req, res) => {
   const client = new MongoClient(uri, {
     serverApi: {
       version: ServerApiVersion.v1,
@@ -36,8 +36,9 @@ const initDB = async () => {
     let owner = await User.findOne({ username: "admin" });
 
     if (!owner) {
-      owner = new User(ownerData);
-      await owner.save();
+      req.flash("error", err.message);
+      res.redirect("../users/signup.ejs");
+      return; // Abort operation if owner not found
     }
 
     const listings = await Listing.find();
@@ -48,11 +49,12 @@ const initDB = async () => {
     }
 
     // Insert data
-    const result = await collection.insertMany(initData.data);
-    initData.data = initData.data.map((obj) => ({
-      ...obj,
-      owner: owner._id,
-    }));
+    const result = await collection.insertMany(
+      initData.data.map((obj) => ({
+        ...obj,
+        owner: owner._id,
+      }))
+    );
 
     console.log(`${result.insertedCount} documents inserted.`);
   } catch (error) {
@@ -62,6 +64,4 @@ const initDB = async () => {
   }
 };
 
-const ownerData = { email: "admin@gmail.com", username: "admin" };
-
-initDB(ownerData);
+initDB();
