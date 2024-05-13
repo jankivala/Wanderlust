@@ -35,27 +35,9 @@ const initDB = async () => {
 
     let owner = await User.findOne({ username: "admin" });
 
-     if (!owner) {
-      module.exports.signup = async (req, res, next) => {
-        try {
-          let { username, email, password } = req.body;
-          const owner = new User({ email, username });
-
-          let registeredUser = await User.register(owner, password);
-          console.log(registeredUser);
-          
-          req.login(registeredUser, (error) => {
-            if (error) {
-              return next(error);
-            }
-            req.flash("success", "Welcome to Wanderlust!");
-            res.redirect("/listings");
-          });
-        } catch (err) {
-          req.flash("error", err.message);
-          res.redirect("/signup");
-        }
-      };
+    if (!owner) {
+      console.log("Owner not found");
+      return; // Abort operation if owner not found
     }
 
     const listings = await Listing.find();
@@ -69,7 +51,7 @@ const initDB = async () => {
     const result = await collection.insertMany(
       initData.data.map((obj) => ({
         ...obj,
-        owner: owner,
+        owner: owner._id,
       }))
     );
 
