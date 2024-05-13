@@ -19,7 +19,7 @@ async function main() {
   await mongoose.connect(uri);
 }
 
-const initDB = async (req, res) => {
+const initDB = async () => {
   const client = new MongoClient(uri, {
     serverApi: {
       version: ServerApiVersion.v1,
@@ -35,10 +35,27 @@ const initDB = async (req, res) => {
 
     let owner = await User.findOne({ username: "admin" });
 
-    if (!owner) {
-      req.flash("error", err.message);
-      res.redirect("../users/signup.ejs");
-      return; // Abort operation if owner not found
+     if (!owner) {
+      module.exports.signup = async (req, res, next) => {
+        try {
+          let { username, email, password } = req.body;
+          const owner = new User({ email, username });
+
+          let registeredUser = await User.register(owner, password);
+          console.log(registeredUser);
+          
+          req.login(registeredUser, (error) => {
+            if (error) {
+              return next(error);
+            }
+            req.flash("success", "Welcome to Wanderlust!");
+            res.redirect("/listings");
+          });
+        } catch (err) {
+          req.flash("error", err.message);
+          res.redirect("/signup");
+        }
+      };
     }
 
     const listings = await Listing.find();
@@ -52,7 +69,7 @@ const initDB = async (req, res) => {
     const result = await collection.insertMany(
       initData.data.map((obj) => ({
         ...obj,
-        owner: owner._id,
+        owner: owner,
       }))
     );
 
