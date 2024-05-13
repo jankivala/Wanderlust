@@ -44,7 +44,7 @@ const initDB = async () => {
 
     for(let listing of listings) {
       listing.owner = owner._id
-      await listing.save()
+      // await listing.save()
     }
 
     // Insert data
