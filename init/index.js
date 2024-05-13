@@ -42,9 +42,9 @@ const initDB = async () => {
 
     const listings = await Listing.find();
 
-    for(let listing of listings) {
-      listing.owner = owner._id
-      await listing.save()
+    for (let listing of listings) {
+      listing.owner = owner._id;
+      await listing.save();
     }
 
     // Insert data
