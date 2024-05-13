@@ -49,10 +49,10 @@ const initDB = async () => {
 
     // Insert data
     const result = await collection.insertMany(initData.data);
-    // initData.data = initData.data.map((obj) => ({
-    //   ...obj,
-    //   owner: owner._id,
-    // }));
+    initData.data = initData.data.map((obj) => ({
+      ...obj,
+      owner: owner._id,
+    }));
 
     console.log(`${result.insertedCount} documents inserted.`);
   } catch (error) {
