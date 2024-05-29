@@ -92,6 +92,11 @@ app.all("*", (req, res, next) => {
 });
 
 app.use((err, req, res, next) => {
+  // Render the listings page if the error is 404 (Page Not Found)
+  if (statusCode === 404) {
+    return res.render("listings");
+  }
+
   let { statusCode = 500, message = "Something went wrong!" } = err;
   res.status(statusCode).render("error.ejs", { message });
 });
