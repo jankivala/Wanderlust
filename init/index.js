@@ -5,7 +5,7 @@ const User = require("../models/user.js");
 const Listing = require("../models/listing.js");
 
 const uri =
-  "mongodb+srv://<username>:<password>@cluster0.flyjbge.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0";
+  "mongodb+srv://delta-student:VePwJGPICKzPN4M1@cluster0.flyjbge.mongodb.net/wanderlust?retryWrites=true&w=majority&appName=Cluster0";
 
 main()
   .then((res) => {
